@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.mavenproject2.LojaController">
+
+    <ImageView fx:id="bgLoja" fitHeight="720.0" fitWidth="1280.0" preserveRatio="false" />
+
+    <VBox alignment="CENTER" spacing="15.0" styleClass="painel-translucido" maxWidth="600.0" maxHeight="620.0">
+        <padding>
+            <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+        </padding>
+
+        <Label styleClass="titulo" text="LOJA ARCANA" />
+        
+        <HBox alignment="CENTER" spacing="30.0">
+            <Label fx:id="lblMoedas" styleClass="texto-moedas" text="Moedas: 0" />
+            <Label fx:id="lblAndar" styleClass="texto-destaque" text="Próximo andar: 1" />
+        </HBox>
+
+        <GridPane hgap="20.0" vgap="15.0" alignment="CENTER">
+            <columnConstraints>
+                <ColumnConstraints halignment="CENTER" minWidth="120.0" />
+                <ColumnConstraints halignment="LEFT" minWidth="200.0" />
+                <ColumnConstraints halignment="CENTER" minWidth="150.0" />
+            </columnConstraints>
+
+            <!-- Ataque -->
+            <ImageView fx:id="imgAtaque" fitHeight="50.0" fitWidth="50.0" preserveRatio="true" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label fx:id="lblNivelAtaque" styleClass="texto-destaque" text="Ataque: 15" />
+                <Label text="Aumenta o dano físico" style="-fx-font-size: 12px; -fx-opacity: 0.8;" />
+            </VBox>
+            <Button maxWidth="180.0" onAction="#comprarAtaque" text="Melhorar (50)" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+
+            <!-- Defesa -->
+            <ImageView fx:id="imgDefesa" fitHeight="50.0" fitWidth="50.0" preserveRatio="true" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label fx:id="lblNivelDefesa" styleClass="texto-destaque" text="Defesa: 5" />
+                <Label text="Reduz dano recebido" style="-fx-font-size: 12px; -fx-opacity: 0.8;" />
+            </VBox>
+            <Button maxWidth="180.0" onAction="#comprarDefesa" text="Melhorar (50)" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+            <!-- Vida -->
+            <ImageView fx:id="imgVida" fitHeight="50.0" fitWidth="50.0" preserveRatio="true" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Label fx:id="lblNivelVida" styleClass="texto-destaque" text="Vida máx: 100" />
+                <Label text="Aumenta HP máximo" style="-fx-font-size: 12px; -fx-opacity: 0.8;" />
+            </VBox>
+            <Button maxWidth="180.0" onAction="#comprarVida" text="Melhorar (50)" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+            <!-- Mana -->
+            <ImageView fx:id="imgMana" fitHeight="50.0" fitWidth="50.0" preserveRatio="true" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <Label fx:id="lblNivelMana" styleClass="texto-destaque" text="Mana máx: 80" />
+                <Label text="Aumenta reserva mágica" style="-fx-font-size: 12px; -fx-opacity: 0.8;" />
+            </VBox>
+            <Button maxWidth="180.0" onAction="#comprarMana" text="Melhorar (50)" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+        </GridPane>
+
+        <Button maxWidth="300.0" mnemonicParsing="false" onAction="#continuar" 
+                style="-fx-font-size: 18px; -fx-background-color: #2e7d32;" text="AVANÇAR PARA O COMBATE →" />
+    </VBox>
+</StackPane>

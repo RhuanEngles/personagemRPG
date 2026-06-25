@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.mavenproject2.MenuController">
+
+    <ImageView fx:id="imgFundo" fitHeight="720.0" fitWidth="1280.0" preserveRatio="false" opacity="0.55" />
+
+    <VBox alignment="CENTER" spacing="16.0" styleClass="tela-menu painel-translucido" maxWidth="640.0" maxHeight="560.0">
+        <padding>
+            <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+        </padding>
+
+        <ImageView fx:id="imgLogo" fitWidth="560.0" preserveRatio="true" />
+
+        <TextField fx:id="nomeField" maxWidth="280.0" promptText="Digite seu nome" />
+
+        <Button maxWidth="200.0" mnemonicParsing="false" onAction="#irJogar" text="Jogar" />
+        <Button maxWidth="200.0" mnemonicParsing="false" onAction="#irRanking" text="Ranking" />
+        <Button maxWidth="200.0" mnemonicParsing="false" onAction="#irCreditos" text="Créditos" />
+        <Button maxWidth="200.0" mnemonicParsing="false" onAction="#encerrar" text="Sair" />
+    </VBox>
+</StackPane>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.mavenproject2.CombateController"
+            styleClass="tela-combate">
+
+    <!-- ── Painel esquerdo: ações ─────────────────────────────────── -->
+    <left>
+        <VBox alignment="TOP_CENTER" spacing="12.0" styleClass="painel-acoes">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label styleClass="subtitulo" text="Ações" />
+            <Button fx:id="btnAtacar" maxWidth="180.0" mnemonicParsing="false" onAction="#atacar" text="Atacar" />
+            <Button fx:id="btnMagica" maxWidth="180.0" mnemonicParsing="false" onAction="#usarMagica" text="Magia (20 mana)" />
+            <Button fx:id="btnDefender" maxWidth="180.0" mnemonicParsing="false" onAction="#defender" text="Defender" />
+            <Button fx:id="btnFugir" maxWidth="180.0" mnemonicParsing="false" onAction="#fugir" text="Fugir" />
+            <Button fx:id="btnInventario" maxWidth="180.0" mnemonicParsing="false" onAction="#abrirInventario" text="Inventário" />
+        </VBox>
+    </left>
+
+    <!-- ── Painel direito: status do jogador ───────────────────────── -->
+    <right>
+        <VBox alignment="TOP_CENTER" spacing="10.0" styleClass="painel-status">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label styleClass="subtitulo" text="Status" />
+            <ImageView fx:id="spriteJogador" fitHeight="180.0" fitWidth="180.0" preserveRatio="true" />
+            <Label fx:id="lblVida" text="Vida: 100/100" />
+            <ProgressBar fx:id="barraVida" maxWidth="200.0" progress="1.0" />
+            <Label fx:id="lblMana" text="Mana: 80/80" />
+            <ProgressBar fx:id="barraMana" maxWidth="200.0" progress="1.0" />
+            <Label fx:id="lblAlcool" text="Álcool: 0/100" />
+            <Label fx:id="lblPontuacao" text="Pts: 0" />
+            <Label fx:id="lblMoedas" text="Moedas: 0" />
+            <Label fx:id="lblAndar" text="Andar: 1/5" />
+        </VBox>
+    </right>
+
+    <!-- ── Centro: cenário, inimigo e log ──────────────────────────── -->
+    <center>
+        <StackPane>
+            <!-- O cenário ocupa todo o fundo do centro -->
+            <ImageView fx:id="bgCombate" fitHeight="720.0" fitWidth="880.0" preserveRatio="false" />
+            
+            <VBox alignment="TOP_CENTER" spacing="15.0">
+                <padding>
+                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                </padding>
+                
+                <!-- Nome e Vida do Inimigo no topo -->
+                <VBox alignment="CENTER" spacing="5.0" styleClass="painel-translucido" maxWidth="400.0">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                    <Label fx:id="lblInimigo" styleClass="subtitulo" text="Inimigo" />
+                    <Label fx:id="lblVidaInimigo" text="Inimigo: 0/0 HP" />
+                    <ProgressBar fx:id="barraVidaInimigo" maxWidth="350.0" progress="1.0" />
+                </VBox>
+
+                <!-- Espaçador flexível para empurrar o sprite para o centro -->
+                <VBox VBox.vgrow="ALWAYS" alignment="CENTER">
+                    <ImageView fx:id="spriteInimigo" fitHeight="320.0" fitWidth="320.0" preserveRatio="true" />
+                </VBox>
+
+                <!-- Log de combate no rodapé -->
+                <TextArea fx:id="logCombate" editable="false" prefHeight="180.0" wrapText="true" 
+                          style="-fx-control-inner-background: rgba(20, 14, 28, 0.85); -fx-text-fill: #f0e6d2; -fx-font-family: 'Consolas';" />
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>
